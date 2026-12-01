@@ -1,7 +1,9 @@
 # Agent Orchestration
 
-> Trimmed from Everything Claude Code (ECC). This file lists only the agents
+> Trimmed from Everything Claude Code (ECC). All 72 upstream agents are
 > installed in this project's `.claude/agents/` folder, under their bare names.
+> The table below lists the core agents for this stack; the rest are
+> specialists listed under "Specialist Agents".
 
 ## Available Agents
 
@@ -24,9 +26,41 @@ Agent(subagent_type: "planner", prompt: "...")
 | build-error-resolver | Fix build errors | When build or type check fails |
 | refactor-cleaner | Dead code cleanup | Code maintenance |
 
-If another rule or agent mentions an agent that is not in this table
-(for example `e2e-runner`, `go-reviewer`, `rust-reviewer`), it is not
-installed here. Use the closest agent above or do the work directly.
+## Specialist Agents
+
+The other 62 agents are installed for when a project needs them. Use one
+only when the task matches its stack or purpose; otherwise prefer the core
+agents above.
+
+- **Language and framework reviewers:** cpp-reviewer, csharp-reviewer,
+  fsharp-reviewer, go-reviewer, rust-reviewer, java-reviewer,
+  kotlin-reviewer, swift-reviewer, flutter-reviewer, php-reviewer,
+  ruby-reviewer, vue-reviewer, django-reviewer, fastapi-reviewer,
+  gdscript-reviewer, harmonyos-app-resolver, bengali-reviewer
+- **Build-error fixers:** cpp-build-resolver, go-build-resolver,
+  rust-build-resolver, java-build-resolver, kotlin-build-resolver,
+  swift-build-resolver, dart-build-resolver, django-build-resolver,
+  pytorch-build-resolver, react-build-resolver
+- **Specialist reviewers:** database-reviewer, healthcare-reviewer,
+  mle-reviewer, rag-pipeline-reviewer, a11y-architect,
+  performance-optimizer, silent-failure-hunter, type-design-analyzer,
+  comment-analyzer, pr-test-analyzer, commit-reviewer
+- **Understanding and designing code:** code-architect, code-explorer,
+  code-simplifier, spec-miner, docs-lookup
+- **Docs and testing:** doc-updater, e2e-runner
+- **Autonomous loops and agent tooling:** gan-planner, gan-generator,
+  gan-evaluator, loop-operator, agent-evaluator, harness-optimizer,
+  conversation-analyzer
+- **Open-source release:** opensource-forker, opensource-sanitizer,
+  opensource-packager
+- **Networking:** network-architect, network-config-reviewer,
+  network-troubleshooter, homelab-architect
+- **Non-coding:** chief-of-staff, marketing-agent, seo-specialist
+
+Some specialists expect tools that are not installed here: `docs-lookup`
+needs the Context7 MCP server, `gan-evaluator` needs the Playwright MCP
+server, and a few reference ECC skills or slash commands that are not in
+this project. Without those they fall back to their own instructions.
 
 ## Immediate Agent Usage
 

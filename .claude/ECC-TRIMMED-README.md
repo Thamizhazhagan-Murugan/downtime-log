@@ -17,11 +17,16 @@ To use it in every project instead, copy the same three subfolders into
 
 ## What is included
 
-**Agents (10)** in `.claude/agents/`
+**Agents (72, the full upstream set)** in `.claude/agents/`
 
-planner, architect, tdd-guide, code-reviewer, typescript-reviewer,
-react-reviewer, python-reviewer, security-reviewer, build-error-resolver,
-refactor-cleaner
+Core agents for this stack (10): planner, architect, tdd-guide,
+code-reviewer, typescript-reviewer, react-reviewer, python-reviewer,
+security-reviewer, build-error-resolver, refactor-cleaner
+
+The other 62 are specialists (other languages, build fixers, networking,
+open-source release, autonomous loops and so on), added on 1 Dec 2026 so
+they are on hand when a project needs them. They are grouped by role in
+`rules/ecc/common/agents.md`. To drop one, delete its file.
 
 **Skills (11)** in `.claude/skills/`
 
@@ -37,8 +42,9 @@ common, typescript, react-native, python
 
 Everything is copied unmodified except two files:
 
-1. `rules/ecc/common/agents.md` was rewritten to list only the ten agents
-   installed here, under bare names instead of the plugin's `ecc:` prefix.
+1. `rules/ecc/common/agents.md` was rewritten to use bare agent names
+   instead of the plugin's `ecc:` prefix, and to separate the ten core
+   agents from the 62 specialists. The agent files themselves are unmodified.
 2. `rules/ecc/common/git-workflow.md` had one note removed. It said ECC
    installs switch off the `Co-Authored-By` commit trailer, which does not
    apply to this manual copy.
@@ -48,12 +54,16 @@ Everything is copied unmodified except two files:
 - **Hooks.** ECC's hooks need its script runtime (64 scripts plus libraries)
   and are only practical through the full plugin. The `hooks.md` rule files
   are kept as guidance, but nothing runs automatically.
-- **Slash commands, MCP server configs, and the other 317 skills and 62 agents.**
-- A few files still mention things that are not installed: the `e2e-runner`,
-  `go-reviewer` and `rust-reviewer` agents; the `fastapi-patterns`,
-  `django-security`, `frontend-patterns`, `backend-patterns` and
-  `iterative-retrieval` skills; and the `/security-scan` command. These
-  references are harmless.
+- **Slash commands, MCP server configs, and the other 317 skills.**
+- Some files still mention things that are not installed: skills such as
+  `fastapi-patterns`, `django-security`, `frontend-patterns`,
+  `backend-patterns`, `iterative-retrieval`, `vue-patterns`, `seo`,
+  `eval-harness` and `accessibility`; slash commands such as
+  `/security-scan`, `/react-review` and `/harness-audit`; and the Context7
+  and Playwright MCP servers used by `docs-lookup` and `gan-evaluator`.
+  Agents that rely on those work in a reduced way until they are added.
+- **Context cost.** Claude Code loads the name and description of every
+  agent into each session, so 72 agents use more context than ten.
 
 ## Things you may want to relax
 
